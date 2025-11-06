@@ -3,19 +3,18 @@ import random
 
 
 DEBUG = False
-
-
 BOARD_SIZE = [10, 10]
 
 
-def is_bull(guess: list[int], position: list[int]) -> bool:
+def is_bull(guess: tuple[int], position: tuple[int]) -> bool:
     """
     checks wheather guess matches position exactly
     """
     check = True
-    for i in range(len(guess)):
-        if guess[i] != position[i]:
-            check = False
+    if guess[0] != position[0]:
+        check = False
+    if guess[1] != position[1]:
+        check = False
     return check
 
 
@@ -24,9 +23,10 @@ def is_close(guess: list[int], position: list[int], distance: int = 1) -> bool:
     checks wheather guess is in range of distance from position
     """
     check = True
-    for i in range(len(guess)):
-        if abs(guess[i] - position[i]) > distance:
-            check = False
+    if abs(guess[0] - position[0]) > distance:
+        check = False
+    if abs(guess[1] - position[1]) > distance:
+        check = False
     return check
 
 
@@ -35,14 +35,15 @@ def is_interesting(guess: list[int], position: list[int]) -> bool:
     checks wheather guess is in same col\row as position
     """
     check = False
-    for i in range(len(guess)):
-        if guess[i] == position[i]:
-            check = True
+    if guess[0] == position[0]:
+        check = True
+    if guess[1] == position[1]:
+        check = True
     return check
 
 
 def get_input() -> list[int]:
-    return [int(input("Enter row: ")), int(input("Enter column: "))]
+    return (int(input("Enter row: ")), int(input("Enter column: ")))
 
 
 def play_submarine() -> int:
@@ -51,9 +52,9 @@ def play_submarine() -> int:
     Game overview: user tries to guess where the submarine is in a grid and gets hints
     """
     # didn't use choices because board can be rectangular
-    sub_position = []
+    sub_position = ()
     for size in BOARD_SIZE:
-        sub_position += [random.randrange(size)]
+        sub_position = sub_position + (random.randrange(size),)
     if DEBUG:
         print(sub_position)
 
